@@ -72,6 +72,8 @@
       </div>
     </section>
   </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
   <script>
     const targetDate = new Date('2026-09-27T20:00:00+03:00').getTime();
     function pad(n){return String(n).padStart(2,'0')}
@@ -98,6 +100,29 @@
       seconds.textContent=pad(s);
     }
     updateCountdown(); setInterval(updateCountdown,1000);
+    
+    // Konfeti efekti - sayfa yüklendiğinde ve her saat başında
+    function triggerConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#c79a43', '#7b3d49', '#b76e79', '#fff7f1', '#f5d9d0']
+      });
+    }
+    
+    // Sayfa yüklendiğinde konfeti efekti
+    setTimeout(() => {
+      triggerConfetti();
+    }, 500);
+    
+    // Her tam saatte konfeti efekti
+    setInterval(() => {
+      const now = new Date();
+      if(now.getMinutes() === 0 && now.getSeconds() === 0) {
+        triggerConfetti();
+      }
+    }, 1000);
   </script>
 </body>
 </html>
